@@ -1,0 +1,13 @@
+# Secrets / local state
+.env
+*.env
+state.json
+last-run.txt
+outbox/
+home/
+public/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp

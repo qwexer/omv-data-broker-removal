@@ -1,0 +1,58 @@
+# OMV Compose plugin example.
+# - Replace <LAN_IP> with your server's LAN IP (bind to LAN only; do NOT use 0.0.0.0).
+# - ${{ ... }} values are OMV Compose plugin substitutions. For plain docker compose,
+#   replace them with concrete values (see comments).
+# - The fdb-person-a container includes optional auto-send+inbox env vars; omit them
+#   to keep that person manual-only (same as person-b).
+
+services:
+  fdb-pages:
+    image: caddy:2-alpine
+    container_name: fdb-pages
+    command: caddy file-server --root /srv --browse --listen :80
+    volumes:
+      # OMV: ${{ sf:"appdata" }}/fdb/public:/srv:ro
+      - /srv/<appdata-share>/fdb/public:/srv:ro
+    ports:
+      - "<LAN_IP>:8085:80"   # LAN-only; do not publish on 0.0.0.0
+    restart: unless-stopped
+
+  fdb-person-a:
+    image: python:3.12-slim
+    container_name: fdb-person-a
+    command: sleep infinity
+    working_dir: /app
+    user: "1001:100" # OMV: '${{ uid:"appuser" }}:${{ gid:"users" }}' (verify with: id appuser)
+    environment:
+      - FDB_HOME=/state
+      - PYTHONDONTWRITEBYTECODE=1
+      - TZ=America/New_York # OMV: ${{ tz }}
+      - NTFY_TOPIC=${FDB_NTFY_TOPIC_PERSON_A}
+      # Optional auto-send + inbox reading (Gmail app password). Remove for manual-only.
+      - FDB_SMTP_PASS=${FDB_SMTP_PASS_PERSON_A}
+      - FDB_AUTO_SEND=1
+      - FDB_AUTO_LIMIT=20
+    volumes:
+      - /srv/<appdata-share>/fdb/app:/app:ro
+      - /srv/<appdata-share>/fdb/bin:/opt/fdb:ro
+      - /srv/<appdata-share>/fdb/home/person-a:/state
+      - /srv/<appdata-share>/fdb/public/person-a:/public
+    restart: unless-stopped
+
+  fdb-person-b:
+    image: python:3.12-slim
+    container_name: fdb-person-b
+    command: sleep infinity
+    working_dir: /app
+    user: "1001:100" # OMV: '${{ uid:"appuser" }}:${{ gid:"users" }}'
+    environment:
+      - FDB_HOME=/state
+      - PYTHONDONTWRITEBYTECODE=1
+      - TZ=America/New_York # OMV: ${{ tz }}
+      - NTFY_TOPIC=${FDB_NTFY_TOPIC_PERSON_B}
+    volumes:
+      - /srv/<appdata-share>/fdb/app:/app:ro
+      - /srv/<appdata-share>/fdb/bin:/opt/fdb:ro
+      - /srv/<appdata-share>/fdb/home/person-b:/state
+      - /srv/<appdata-share>/fdb/public/person-b:/public
+    restart: unless-stopped
