@@ -44,7 +44,7 @@ This is a sanitized record of a real OMV deployment. Personal identifiers, addre
 
 ## Auto-send variant (per-person, opt-in)
 
-For one person, auto-send + inbox reading was enabled (Michael-only in the original deployment):
+For one person, auto-send + inbox reading was enabled (one person only in the original deployment):
 
 - Added to compose environment (OMV env field, secret): `FDB_SMTP_PASS_PERSON_A=<gmail-app-password>`
 - Added to that service env:
