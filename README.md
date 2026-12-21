@@ -1,6 +1,6 @@
 # OMV Data-Broker Removal Deployment
 
-A small, reproducible deployment for running [`f*ck_data_brokers`](https://github.com/gary23w/f-ck_data_brokers) on an OpenMediaVault (OMV) host for a household (one container per person). It generates data-broker deletion/opt-out letters, tracks requests, and publishes only the generated send/forms pages on the LAN.
+A small, reproducible deployment for running [f*ck Data Brokers](https://databrokers.dev/) ([source](https://github.com/gary23w/f-ck_data_brokers)) on an OpenMediaVault (OMV) host for a household (one container per person). It generates data-broker deletion/opt-out letters, tracks requests, and publishes only the generated send/forms pages on the LAN.
 
 This repo is a sanitized write-up of a real deployment: configs/examples are included, but personal information (names, emails, IPs, hostnames, tokens, passwords) is replaced with placeholders.
 
